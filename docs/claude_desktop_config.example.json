@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "andorra": {
+      "command": "python",
+      "args": ["-m", "andorra_cli.server"],
+      "comment": "Install first with: pip install -e '.[mcp]' in the andorra-cli repo."
+    }
+  }
+}

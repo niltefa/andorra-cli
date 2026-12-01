@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Diari d&#039;Andorra</title>
+    <link>https://www.diariandorra.ad/</link>
+    <description>El diari del Principat</description>
+    <item>
+      <guid isPermaLink="true">https://www.diariandorra.ad/nacional/espot</guid>
+      <title>Espot defensa el pressupost</title>
+      <link>https://www.diariandorra.ad/nacional/espot</link>
+      <description>El cap de Govern respon a l'oposició</description>
+      <category>Nacional</category>
+      <pubDate>Mon, 23 Nov 2026 19:00:00 +0100</pubDate>
+    </item>
+  </channel>
+</rss>

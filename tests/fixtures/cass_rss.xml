@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel>
+<title>CASS</title>
+<link>http://www.cass.ad/</link>
+<item>
+  <title>Prestaci&#243; &amp; acolliment</title>
+  <link>http://www.cass.ad/%20%09tramits/acolliment</link>
+  <description>&lt;div&gt;&lt;p&gt;Text del tr&#224;mit&nbsp;amb detalls.&lt;/p&gt;&lt;/div&gt;</description>
+  <pubDate>Mon, 06 Jul 2026 13:11:53 +0000</pubDate>
+</item>
+<item>
+  <title>Sense data</title>
+  <link>https://www.cass.ad/tramits/sense-data</link>
+  <description>&lt;time datetime="2026-07-02T15:34:28+02:00"&gt;dl.&lt;/time&gt; cos</description>
+</item>
+<item>
+  <title>Nomes descripcio</title>
+  <link>https://www.cass.ad/tramits/pelat</link>
+  <description>&lt;p&gt;Nomes text&lt;/p&gt;</description>
+</item>
+<item>
+  <title>Minim</title>
+  <link>https://www.cass.ad/tramits/minim</link>
+</item>
+<item>
+  <title>   </title>
+  <link>https://www.cass.ad/tramits/buit</link>
+</item>
+<item>
+  <link>https://www.cass.ad/tramits/sense-titol</link>
+</item>
+<item>
+  <title>Sense enllac</title>
+</item>
+</channel></rss>

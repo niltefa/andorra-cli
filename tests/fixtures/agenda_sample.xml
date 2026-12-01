@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Què fem - Agenda.ad</title>
+    <link>https://www.agenda.ad</link>
+    <item>
+      <title><![CDATA[Xerrada de seguretat digital]]></title>
+      <link>https://www.agenda.ad/e/1</link>
+      <description><![CDATA[<b>Dilluns 16 de novembre del 2026</b><br/>Encamp<br/><br/>Sessio a la biblioteca sobre privacitat.]]></description>
+      <category>Xerrades</category>
+    </item>
+    <item>
+      <title><![CDATA[Concert de tardor]]></title>
+      <link>https://www.agenda.ad/e/2</link>
+      <description><![CDATA[<b>Dissabte 21 de novembre</b><br/>Ciutat Desconeguda<br/>Musica en directe.]]></description>
+      <category>Musica</category>
+    </item>
+    <item>
+      <title><![CDATA[]]></title>
+      <link>https://www.agenda.ad/e/3</link>
+      <description><![CDATA[sense titol]]></description>
+    </item>
+  </channel>
+</rss>
