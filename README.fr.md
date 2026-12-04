@@ -116,7 +116,7 @@ Chaque outil déclare sa **source réelle** et son **état**.
 
 | Domaine | Ce qu'il fait | Source réelle | État |
 |------|--------|-----------|-------|
-| **Actualités** | Titres de la presse andorrane | bondia, diari, altaveu, el poble, ANA (RSS) | ✅ en direct |
+| **Actualités** | Titres de la presse andorrane | bondia, diari, altaveu, el poble, El Periòdic, La Veu Lliure (RSS) | ✅ en direct |
 | **RTVA** | Titres + **grille TV/radio** (quoi et à quelle heure) | `rtva.ad` | ✅ en direct |
 | **Agenda** | Agenda culturel **multi-sources** | agenda.ad + agrégateur | ✅ en direct |
 | **Lieux (OSM)** | Restaurants, POI, parkings, aires de pique-nique | OpenStreetMap / Overpass | ✅ en direct |

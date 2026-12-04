@@ -114,7 +114,7 @@ Cada herramienta declara su **fuente real** y su **estado**.
 
 | Ámbito | Qué hace | Fuente real | Estado |
 |------|--------|-----------|-------|
-| **Noticias** | Titulares de la prensa andorrana | bondia, diari, altaveu, el poble, ANA (RSS) | ✅ en vivo |
+| **Noticias** | Titulares de la prensa andorrana | bondia, diari, altaveu, el poble, El Periòdic, La Veu Lliure (RSS) | ✅ en vivo |
 | **RTVA** | Titulares + **parrilla TV/radio** (qué hacen y a qué hora) | `rtva.ad` | ✅ en vivo |
 | **Agenda** | Agenda cultural **multifuente** | agenda.ad + agregador | ✅ en vivo |
 | **Lugares (OSM)** | Restaurantes, POI, aparcamientos, merenderos | OpenStreetMap / Overpass | ✅ en vivo |

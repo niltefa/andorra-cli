@@ -113,7 +113,7 @@ Each tool declares its **real source** and its **status**.
 
 | Area | What it does | Real source | Status |
 |------|--------|-----------|-------|
-| **News** | Andorran press headlines | bondia, diari, altaveu, el poble, ANA (RSS) | ✅ live |
+| **News** | Andorran press headlines | bondia, diari, altaveu, el poble, El Periòdic, La Veu Lliure (RSS) | ✅ live |
 | **RTVA** | Headlines + **TV/radio schedule** (what's on and when) | `rtva.ad` | ✅ live |
 | **Agenda** | **Multi-source** cultural agenda | agenda.ad + aggregator | ✅ live |
 | **Places (OSM)** | Restaurants, POIs, car parks, picnic areas | OpenStreetMap / Overpass | ✅ live |

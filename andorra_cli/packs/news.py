@@ -1,6 +1,8 @@
 """News pack — aggregates Andorra's press RSS feeds into normalized articles."""
 from __future__ import annotations
 
+import html
+import re
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
@@ -33,7 +35,26 @@ SOURCES: dict[str, Source] = {
         url="https://www.pobleandorra.ad/rss",
         lang="ca",
     ),
+    "periodic": Source(
+        key="periodic",
+        name="El Periòdic d'Andorra",
+        url="https://elperiodic.ad/feed/",  # the www. host does not answer
+        lang="ca",
+    ),
+    "veulliure": Source(
+        key="veulliure",
+        name="La Veu Lliure",
+        url="https://laveulliure.ad/ca/rss.xml",  # /rss.xml only redirects here
+        lang="ca",
+    ),
 }
+
+#: Feeds whose <description> is not a summary (La Veu Lliure's Drupal teaser just
+#: repeats the title, author and date), so it is dropped rather than passed on.
+_NO_SUMMARY = frozenset({"veulliure"})
+
+_TAG = re.compile(r"<[^>]+>")
+_SPACE = re.compile(r"\s+")
 
 
 def _text(item: ET.Element, tag: str) -> str:
@@ -41,6 +62,11 @@ def _text(item: ET.Element, tag: str) -> str:
     if child is None or child.text is None:
         return ""
     return child.text.strip()
+
+
+def _clean_summary(raw: str) -> str:
+    """Turn a feed description into plain text (WordPress feeds embed HTML)."""
+    return _SPACE.sub(" ", html.unescape(_TAG.sub(" ", raw))).strip()
 
 
 def _parse_date(raw: str) -> tuple[str | None, float | None]:
@@ -70,7 +96,7 @@ def parse_feed(data: bytes, source: Source) -> list[Article]:
                 url=link,
                 source=source.key,
                 source_name=source.name,
-                summary=_text(item, "description"),
+                summary="" if source.key in _NO_SUMMARY else _clean_summary(_text(item, "description")),
                 category=_text(item, "category") or None,
                 published=published,
                 published_ts=ts,
