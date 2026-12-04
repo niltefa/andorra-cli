@@ -1,9 +1,8 @@
 """Farmàcies de guàrdia — Andorra's on-duty (emergency) pharmacies.
 
 The Govern publishes the on-duty roster as one PDF per month
-(``farmacies_guardia_<mes>_<any>``). A host-side builder (run out of band, e.g.
-using the system ``pdftotext``) turns each PDF into a small JSON file; this pack
-is pure and offline — it only reads that JSON and
+(``farmacies_guardia_<mes>_<any>``). :mod:`.farma_pdf` turns that PDF into a small
+JSON file, cached per month; this pack reads that JSON and
 answers *which pharmacy is on duty today* (day shift 9:30→22 and night shift
 22→9:30), plus the separate Pas de la Casa roster.
 
@@ -70,7 +69,7 @@ def pdf_url(year: int, month: int) -> str:
 
 
 def data_file(year: int, month: int) -> str:
-    """The JSON file name the builder writes for *year*/*month*."""
+    """The cached JSON file name for *year*/*month*."""
     return f"guardia_{year}_{month:02d}.json"
 
 
@@ -82,6 +81,18 @@ def load(data_dir: str, year: int, month: int, *, opener=open) -> dict | None:
             return json.load(handle)
     except (FileNotFoundError, OSError, ValueError):
         return None
+
+
+def save(data_dir: str, data: dict) -> bool:
+    """Cache a parsed month as JSON for later calls; ``False`` if it can't be written."""
+    path = os.path.join(data_dir, data_file(data["any"], data["mes"]))
+    try:
+        os.makedirs(data_dir, exist_ok=True)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1)
+    except OSError:
+        return False
+    return True
 
 
 def _pas_for_day(data: dict, day: int) -> dict | None:

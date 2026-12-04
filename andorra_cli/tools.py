@@ -38,6 +38,7 @@ from .packs import (
     estanys as estanys_pack,
     events,
     farma,
+    farma_pdf,
     festius,
     fiscal,
     gestions,
@@ -1430,13 +1431,33 @@ FARMA_DIR = os.path.join(DATA_DIR, "farma")
 CITA_DIR = os.path.join(DATA_DIR, "cita")
 
 
-def farmacia_guardia(*, today: date | None = None, data_dir: str = FARMA_DIR) -> dict:
+def _farma_month(data_dir: str, year: int, month: int, fetch) -> dict | None:
+    """The month's parsed roster: the cached JSON, else the official PDF parsed now
+    (and cached). ``None`` if neither is available or the PDF can't be read."""
+    data = farma.load(data_dir, year, month)
+    if data is not None:
+        return data
+    try:
+        pdf = fetch(farma.pdf_url(year, month))
+    except http.HttpError:
+        return None
+    data = farma_pdf.parse(pdf, year, month)
+    if not data["dies"]:
+        return None
+    farma.save(data_dir, data)
+    return data
+
+
+def farmacia_guardia(
+    *, today: date | None = None, data_dir: str = FARMA_DIR, fetch=None
+) -> dict:
     """On-duty (emergency) pharmacy in Andorra for today — day shift (9:30→22) and
     night shift (22→9:30) — plus the Pas de la Casa one, from the Govern's official
-    monthly roster. Always returns the authoritative PDF link; when the parsed roster
-    for the month isn't available it returns just the link (never invents a pharmacy)."""
+    monthly roster PDF (parsed on first use each month, then cached). Always returns
+    the authoritative PDF link; if the roster can't be read it returns just the link
+    (never invents a pharmacy)."""
     today = today or date.today()
-    data = farma.load(data_dir, today.year, today.month)
+    data = _farma_month(data_dir, today.year, today.month, fetch or http.get)
     info = {
         "data": today.isoformat(),
         "pagina": farma.PAGE,
@@ -1445,7 +1466,7 @@ def farmacia_guardia(*, today: date | None = None, data_dir: str = FARMA_DIR) ->
     if data is None:
         info["disponible"] = False
         info["missatge"] = (
-            "Encara no tinc el calendari del mes processat; consulta el PDF oficial."
+            "No he pogut llegir el calendari oficial d'aquest mes; consulta el PDF oficial."
         )
         return info
     info["disponible"] = True
