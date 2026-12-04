@@ -185,7 +185,7 @@ def build_server():  # pragma: no cover - requires optional `mcp` dependency
         topic: str | None = None,
         limit: int = 10,
     ) -> dict:
-        """Full-text search of the BOPA (Official Gazette) with optional filters."""
+        """Full-text search of the BOPA (Official Gazette) with optional filters. If the search index is down, `disponible` is false and `cerca_oficial` links to the same search on the official bopa.ad: give the user that link."""
         return tools.bopa_search(query, year=year, organism=organism, topic=topic, limit=limit)
 
     @server.tool()

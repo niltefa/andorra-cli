@@ -127,6 +127,18 @@ def test_search_source_down_returns_unavailable():
     assert out["font_oficial"] == bopa.OFICIAL_URL and "bopa.ad" in out["nota"]
 
 
+def test_search_source_down_links_the_same_search_on_bopa_ad():
+    out = bopa.search("llei del joc", client=FakeClient(jsons={"search": "__raise__"}))
+    assert out["disponible"] is False and out["documents"] == []
+    assert out["cerca_oficial"] == "https://www.bopa.ad/Documents?search=llei%20del%20joc"
+    assert out["font_oficial"] == bopa.OFICIAL_URL and "bopa.ad" in out["nota"]
+
+
+def test_cerca_oficial_url_escapes_the_query():
+    assert bopa.cerca_oficial_url("IGI & IRPF") == "https://www.bopa.ad/Documents?search=IGI%20%26%20IRPF"
+
+
 def test_latest_inherits_graceful_degradation():
     out = bopa.latest(client=FakeClient(jsons={"search": "__raise__"}))
     assert out["disponible"] is False and out["font_oficial"] == bopa.OFICIAL_URL
+    assert "cerca_oficial" not in out  # no query, so no search to link

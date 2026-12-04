@@ -25,6 +25,33 @@ def test_bopa_command_dict(capsys):
     assert "Edicte" in capsys.readouterr().out
 
 
+def test_bopa_command_index_unavailable(capsys):
+    from andorra_cli.packs import bopa
+
+    client = FakeClient(jsons={bopa.API_URL: "__raise__"})
+    assert cli.main(["bopa", "llei del joc"], client=client) == 1
+    out = capsys.readouterr()
+    assert out.out == ""
+    assert "no està disponible" in out.err
+    assert "https://www.bopa.ad/Documents?search=llei%20del%20joc" in out.err
+
+
+def test_bopa_command_index_unavailable_json(capsys):
+    from andorra_cli.packs import bopa
+
+    client = FakeClient(jsons={bopa.API_URL: "__raise__"})
+    assert cli.main(["--json", "bopa", "llei del joc"], client=client) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["disponible"] is False and result["font_oficial"] == "https://www.bopa.ad/"
+    assert result["cerca_oficial"] == "https://www.bopa.ad/Documents?search=llei%20del%20joc"
+
+
+def test_bopa_command_no_results(capsys):
+    empty = {"items": [], "total": 0, "facets": {}}
+    assert cli.main(["bopa", "res de res"], client=FakeClient(payload=empty)) == 0
+    assert capsys.readouterr().out == "Cap resultat.\n"
+
+
 def test_events_and_places_commands(capsys):
     eclient = FakeClient(
         bodies={
