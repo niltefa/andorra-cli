@@ -49,6 +49,7 @@ ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "altaveu.com",
         "ana.ad",
         "pobleandorra.ad",
+        "laveulliure.ad",
         # RTVA / Andorra Difusió (public broadcaster). Section pages under /ca/ only,
         # which the site's robots.txt allows for user-triggered fetches; never /api/.
         "rtva.ad",

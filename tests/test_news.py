@@ -60,3 +60,48 @@ def test_latest_skips_failed_and_unparseable_sources():
 def test_resolve_unknown_source():
     with pytest.raises(KeyError):
         news.latest(sources=["nope"], client=FakeClient())
+
+
+
+PERIODIC = news.SOURCES["periodic"].url
+VEULLIURE = news.SOURCES["veulliure"].url
+
+
+def test_parse_periodic_wordpress_feed():
+    [article] = news.parse_feed(load("periodic_sample.xml"), news.SOURCES["periodic"])
+    assert article.title == "El sindicat assegura que s’han sentit «coaccionats» per Govern"
+    assert article.url == "https://elperiodic.ad/habitatge/el-sindicat-assegura-coaccionats/"
+    assert article.source_name == "El Periòdic d'Andorra"
+    assert article.category == "Habitatge"  # first of several WordPress categories
+    # The HTML in the description is reduced to plain text.
+    assert article.summary == (
+        "Subtítol: Les promotores confien a aplegar prop de 3.000 persones "
+        "Una concentració a la plaça del Solà […]"
+    )
+    assert article.published_ts is not None
+
+
+def test_parse_veulliure_drops_teaser_summary():
+    first, second = news.parse_feed(load("veulliure_sample.xml"), news.SOURCES["veulliure"])
+    assert first.title == "El web d’Andorra Unió Europea presenta problemes d’accés"
+    assert first.url == "https://laveulliure.ad/ca/article/el-web-dandorra-unio-europea-presenta-problemes-dacces"
+    assert first.source_name == "La Veu Lliure"
+    # The Drupal teaser only repeats title, author and date: not a summary.
+    assert first.summary == "" and second.summary == ""
+    assert first.category is None
+    assert first.published_ts > second.published_ts
+
+
+def test_latest_merges_new_sources():
+    client = FakeClient(bodies={PERIODIC: load("periodic_sample.xml"), VEULLIURE: load("veulliure_sample.xml")})
+    result = news.latest(sources=["periodic", "veulliure"], client=client)
+    assert [a.source for a in result] == ["periodic", "veulliure", "veulliure"]
+
+
+def test_new_sources_are_allowlisted():
+    from urllib.parse import urlparse
+
+    from andorra_cli.core import config
+
+    for key in ("periodic", "veulliure"):
+        assert config.host_allowed(urlparse(news.SOURCES[key].url).hostname)

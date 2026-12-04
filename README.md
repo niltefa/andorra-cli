@@ -112,7 +112,7 @@ Cada eina declara la seva **font real** i el seu **estat**.
 
 | Àmbit | Què fa | Font real | Estat |
 |------|--------|-----------|-------|
-| **Notícies** | Titulars de la premsa andorrana | bondia, diari, altaveu, el poble, ANA (RSS) | ✅ en viu |
+| **Notícies** | Titulars de la premsa andorrana | bondia, diari, altaveu, el poble, El Periòdic, La Veu Lliure (RSS) | ✅ en viu |
 | **RTVA** | Titulars + **graella TV/ràdio** (què fan i a quina hora) | `rtva.ad` | ✅ en viu |
 | **Agenda** | Agenda cultural **multi-font** | agenda.ad + agregador | ✅ en viu |
 | **Llocs (OSM)** | Restaurants, POI, aparcaments, berenadors | OpenStreetMap / Overpass | ✅ en viu |

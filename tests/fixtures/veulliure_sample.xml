@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0" xml:base="https://laveulliure.ad/ca">
+  <channel>
+    <title>La Veu Lliure</title>
+    <link>https://laveulliure.ad/ca</link>
+    <description/>
+    <language>ca</language>
+<item>
+  <title>El web d’Andorra Unió Europea presenta problemes d’accés </title>
+  <link>https://laveulliure.ad/ca/article/el-web-dandorra-unio-europea-presenta-problemes-dacces</link>
+  <description>&lt;span&gt;El web d’Andorra Unió Europea presenta problemes d’accés &lt;/span&gt;
+&lt;span&gt;&lt;a title="Mostra el perfil d'usuari." href="https://laveulliure.ad/ca/user/3"&gt;La Veu Lliure&lt;/a&gt;&lt;/span&gt;
+&lt;span&gt;&lt;time datetime="2026-12-04T16:51:20+01:00" title="divendres, 4 desembre 2026 - 16:51"&gt;dv., 4 des 2026 - 16:51&lt;/time&gt;
+&lt;/span&gt;
+</description>
+  <pubDate>Fri, 04 Dec 2026 15:51:20 +0000</pubDate>
+    <dc:creator>La Veu Lliure</dc:creator>
+    <guid isPermaLink="false">9683 at https://laveulliure.ad</guid>
+    </item>
+<item>
+  <title>Segon titular de mostra</title>
+  <link>https://laveulliure.ad/ca/article/segon-titular-de-mostra</link>
+  <description>&lt;span&gt;Segon titular de mostra&lt;/span&gt;</description>
+  <pubDate>Fri, 04 Dec 2026 15:40:46 +0000</pubDate>
+    <dc:creator>La Veu Lliure</dc:creator>
+    <guid isPermaLink="false">9682 at https://laveulliure.ad</guid>
+    </item>
+  </channel>
+</rss>
