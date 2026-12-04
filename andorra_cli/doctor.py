@@ -61,7 +61,7 @@ def report(
             "id": "data_dir",
             "title": "Local data directory (alerts + pharmacy JSON)",
             "status": "ok" if exists(data_dir) else "action",
-            "detail": f"Used by watch/alert state and the pharmacy builder: {data_dir}",
+            "detail": f"Used by watch/alert state and the pharmacy roster cache: {data_dir}",
             "fix": f'mkdir -p "{data_dir}"  (or set ANDORRA_CLI_DATA to an existing path)',
         }
     )
@@ -78,11 +78,12 @@ def report(
     items.append(
         {
             "id": "farma_data",
-            "title": "Pharmacy on-duty data (monthly official PDF → JSON)",
+            "title": "Pharmacy on-duty cache (monthly official PDF → JSON)",
             "status": "ok" if exists(os.path.join(data_dir, "farma")) else "optional",
-            "detail": "Without it, farmacia_guardia still returns the official PDF link; "
-            "with it, it answers today's duty pharmacy directly.",
-            "fix": "Run your monthly PDF→JSON builder into <data>/farma (e.g. via cron).",
+            "detail": "farmacia_guardia reads the official PDF on first use each month and "
+            "caches it here; if govern.ad is unreachable it still returns the PDF link.",
+            "fix": "Nothing to do: it is created on the first farmacia_guardia call "
+            "(the data dir must be writable to cache).",
         }
     )
     items.append(

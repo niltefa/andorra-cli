@@ -4,6 +4,7 @@ import json
 from datetime import date
 
 from andorra_cli import tools
+from andorra_cli.core import http
 from andorra_cli.packs import farma
 
 MONTH = {
@@ -65,10 +66,48 @@ def test_tool_available(tmp_path):
     assert out["pdf"].endswith("?download=true") and out["pagina"].startswith("https://")
 
 
+def _offline(url):
+    raise http.HttpError(f"HTTP 404 for {url}")
+
+
 def test_tool_unavailable(tmp_path):
-    out = tools.farmacia_guardia(today=date(2030, 1, 1), data_dir=str(tmp_path))
+    out = tools.farmacia_guardia(today=date(2030, 1, 1), data_dir=str(tmp_path), fetch=_offline)
     assert out["disponible"] is False and "missatge" in out
     assert out["pdf"].endswith("farmacies_guardia_gener_2030?download=true")
+
+
+def test_tool_reads_the_official_pdf_and_caches_it(tmp_path):
+    from tests.test_farma_pdf import ROW_4, _wps_pdf
+
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return _wps_pdf([ROW_4])
+
+    data_dir = str(tmp_path / "farma")  # created on first save
+    out = tools.farmacia_guardia(today=date(2026, 12, 4), data_dir=data_dir, fetch=fetch)
+    assert out["disponible"] is True and out["andorra"]["dia_farmacia"] == "F. Carroi"
+    assert calls == [farma.pdf_url(2026, 12)]
+    # second call is served from the cached JSON, without fetching again
+    again = tools.farmacia_guardia(today=date(2026, 12, 4), data_dir=data_dir, fetch=_offline)
+    assert again["andorra"] == out["andorra"]
+
+
+def test_tool_unreadable_pdf_is_unavailable(tmp_path):
+    out = tools.farmacia_guardia(
+        today=date(2026, 12, 4), data_dir=str(tmp_path), fetch=lambda url: b"<html>404</html>"
+    )
+    assert out["disponible"] is False
+    assert not (tmp_path / farma.data_file(2026, 12)).exists()  # nothing cached
+
+
+def test_save_failure_is_not_fatal(tmp_path):
+    blocker = tmp_path / "file"
+    blocker.write_text("x")  # a file where the data dir should be
+    assert farma.save(str(blocker), MONTH) is False
+    assert farma.save(str(tmp_path), MONTH) is True
+    assert farma.load(str(tmp_path), 2026, 11) == MONTH
 
 
 # --- match an on-duty pharmacy to its OSM point (for the map pin) ---

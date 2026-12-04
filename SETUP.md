@@ -70,17 +70,20 @@ mkdir -p "$ANDORRA_CLI_DATA"
 
 ## 3. Eines que depenen d'un procés fora del nucli (opcionals)
 
-El *core* és només llibreria estàndard i no programa res pel seu compte. Dues
-eines rendeixen més si les alimentes des de fora (tu decideixes com: cron,
+El *core* és només llibreria estàndard i no programa res pel seu compte.
+L'agenda rendeix més si l'alimentes des de fora (tu decideixes com: cron,
 systemd timer…):
 
 | Eina | Variable / ruta | Com alimentar-la |
 |------|-----------------|------------------|
 | **Agenda multi-font** (`events_upcoming`) | `ANDORRA_AGENDA_CACHE` → un fitxer JSON | Un renderitzador *headless* de la teva elecció que escrigui els esdeveniments. Sense això, l'agenda **encara funciona** amb l'RSS oficial. |
-| **Farmàcia de guàrdia** (`farmacia_guardia`) | `<ANDORRA_CLI_DATA>/farma/*.json` | Un procés que converteixi el PDF mensual oficial a JSON. Sense això, l'eina **encara retorna** l'enllaç al PDF oficial. |
 
-Cap de les dues inventa mai dades: si falta la font enriquida, cauen a la font
-oficial bàsica.
+No inventa mai dades: si falta la font enriquida, cau a la font oficial bàsica.
+
+La **farmàcia de guàrdia** (`farmacia_guardia`) ja no necessita cap procés extern:
+llegeix el PDF mensual oficial la primera vegada que es consulta cada mes i el desa
+com a JSON a `<ANDORRA_CLI_DATA>/farma/`. Si govern.ad no respon o el PDF no es pot
+llegir, **encara retorna** l'enllaç al PDF oficial.
 
 ---
 
