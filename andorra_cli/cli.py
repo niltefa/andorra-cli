@@ -31,6 +31,9 @@ def _emit(items, as_json: bool) -> None:
     if as_json:
         print(json.dumps(items, ensure_ascii=False, indent=2))
         return
+    if not items:
+        print("Cap resultat.")
+        return
     for item in items:
         print(_format(item))
 
@@ -95,7 +98,16 @@ def main(argv: list[str] | None = None, *, client: http.HttpClient | None = None
     elif args.cmd == "tramits":
         items = tools.tramits_search(args.query, args.category)
     elif args.cmd == "bopa":
-        items = tools.bopa_search(args.query, client=client)["documents"]
+        result = tools.bopa_search(args.query, client=client)
+        if not result.get("disponible", True):
+            # The search index is down: say so instead of printing an empty list.
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                link = result.get("cerca_oficial") or result["font_oficial"]
+                print(f"{result['nota']}\n  {link}", file=sys.stderr)
+            return 1
+        items = result["documents"]
     elif args.cmd == "doctor":
         rep = doctor.report()
         if args.json:

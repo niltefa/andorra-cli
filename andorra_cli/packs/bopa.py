@@ -20,6 +20,8 @@ DOC_URL = "https://openbopa.org/api/documents/"
 #: The official gazette, where the resident can always read the BOPA by hand when
 #: the full-text index is unreachable.
 OFICIAL_URL = "https://www.bopa.ad/"
+#: The official site's own search page; its ``search`` parameter pre-fills the query.
+CERCA_OFICIAL_URL = OFICIAL_URL + "Documents?search="
 _TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -99,12 +101,27 @@ def parse_results(payload: dict) -> dict:
     }
 
 
-def _unavailable() -> dict:
+def cerca_oficial_url(query: str) -> str:
+    """Link to the same search on bopa.ad: one tap opens the official results."""
+    return CERCA_OFICIAL_URL + quote(query, safe="")
+
+
+def _unavailable(query: str | None = None) -> dict:
     """A graceful, honest result when the BOPA full-text index is unreachable.
 
     Same shape as a normal search (empty), plus ``disponible: False`` and the
     official gazette link, so the caller degrades cleanly instead of raising.
+    With a query, ``cerca_oficial`` links to that same search on bopa.ad.
     """
+    if query:
+        return {
+            **_unavailable(),
+            "nota": (
+                "El cercador de text complet del BOPA (openbopa.org) no està disponible "
+                "ara mateix. Obre la mateixa cerca al BOPA oficial (bopa.ad)."
+            ),
+            "cerca_oficial": cerca_oficial_url(query),
+        }
     return {
         "disponible": False,
         "total": 0,
@@ -146,7 +163,7 @@ def search(
     try:
         result = parse_results(client.get_json(API_URL + "?" + urlencode(params)))
     except http.HttpError:
-        return _unavailable()
+        return _unavailable(query)
     result["disponible"] = True
     return result
 
