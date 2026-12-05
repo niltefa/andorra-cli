@@ -60,10 +60,12 @@ def centres(*, client: http.HttpClient | None = None) -> dict:
 
     rows: list[dict] = []
     seen: set[tuple] = set()
+    fallats = 0
     for kind in CENTRE_KINDS:
         try:
             found = places.search(kind=kind, limit=40, client=client)
         except http.HttpError:
+            fallats += 1
             continue
         for place in found:
             key = (place.name, place.lat, place.lon)
@@ -81,9 +83,23 @@ def centres(*, client: http.HttpClient | None = None) -> dict:
                     "lon": place.lon,
                 }
             )
+    if fallats == len(CENTRE_KINDS):
+        # Every Overpass query failed: not "no health centres", but "couldn't ask".
+        return {
+            "centres": [],
+            "total": 0,
+            "disponible": False,
+            "font": "OpenStreetMap (ODbL), recuperat en viu",
+            "nota": (
+                "No he pogut recuperar el mapa de centres sanitaris (OSM) ara mateix. "
+                "Fes servir salut_andorra per a les urgències (112/116) i els enllaços "
+                "oficials, o salut_centres_oficials per a la llista oficial de CAP i l'hospital."
+            ),
+        }
     return {
         "centres": rows,
         "total": len(rows),
+        "disponible": True,
         "font": "OpenStreetMap (ODbL), recuperat en viu",
         "nota": (
             "Centres sanitaris d'OSM (dades comunitàries). Per urgències (112/116) i "

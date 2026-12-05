@@ -89,6 +89,7 @@ def test_tramits_fetch_failure_is_not_fatal():
     client = FakeClient(raise_for={_ENCAMP + "TramitsTemes.aspx"})
     out = comuns.tramits("Encamp", client=client)
     assert out["tramits"] == [] and out["total"] == 0  # caught, empty
+    assert out["disponible"] is False  # source down, not "zero procedures"
 
 
 def test_tramits_unknown_parish_is_none():

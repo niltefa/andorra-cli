@@ -141,9 +141,9 @@ Cada herramienta declara su **fuente real** y su **estado**.
 | **Trámites / gestiones** | Catálogo + **ficha del trámite** (requisitos, precio, plazo) en vivo | Seu Electrònica `e-tramits.ad` | ✅ en vivo |
 | **Comuns** | Contacto de los 7 comuns + catálogo de trámites en vivo | webs oficiales + ecityclic | ✅ en vivo |
 | **Cita previa** | Disponibilidad del Govern en vivo (solo lectura) | `cita.govern.ad` (Qmatic) | ✅ en vivo |
-| **Fiscal** | Calendario (IRPF, IGI, sociedades) + próximos plazos | calendario legal + impostos.ad | ✅ en vivo |
+| **Fiscal** | Calendario (IRPF, IGI, sociedades) + próximos plazos | calendario legal + impostos.ad | 🔗 calculado + enlace oficial |
 | **Residuos** | Puntos de reciclaje + recursos oficiales | OSM + servicios oficiales | ✅ en vivo |
-| **Educación / empresa** | Sistemas escolares + crear SL/SA paso a paso en vivo | enlaces oficiales + e-tramits.ad | ✅ en vivo |
+| **Educación / empresa** | Sistemas escolares + crear SL/SA paso a paso en vivo | enlaces oficiales + e-tramits.ad | empresa ✅ en vivo · educación 🔗 enlaces |
 | **Telecom / TV** | Andorra Telecom + radios FM + **programación deportiva** | API pública `dxp-bff` + OSM | ✅ en vivo |
 | **Viajar / aduana** | Salir de Andorra (buses/aeropuertos) + requisitos + franquicias | operadores + Asuntos Exteriores + Aduana | ✅ en vivo / 📘 guía |
 | **BOPA** | Búsqueda + **TEXTO COMPLETO** + alertas | openbopa.org + PDF oficial | ✅ en vivo |

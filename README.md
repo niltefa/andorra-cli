@@ -139,9 +139,9 @@ Cada eina declara la seva **font real** i el seu **estat**.
 | **Tràmits / gestions** | Catàleg + **fitxa del tràmit** (requisits, preu, termini) en viu | Seu Electrònica `e-tramits.ad` | ✅ en viu |
 | **Comuns** | Contacte dels 7 comuns + catàleg de tràmits en viu | webs oficials + ecityclic | ✅ en viu |
 | **Cita prèvia** | Disponibilitat del Govern en viu (només lectura) | `cita.govern.ad` (Qmatic) | ✅ en viu |
-| **Fiscal** | Calendari (IRPF, IGI, societats) + propers terminis | calendari legal + impostos.ad | ✅ en viu |
+| **Fiscal** | Calendari (IRPF, IGI, societats) + propers terminis | calendari legal + impostos.ad | 🔗 calculat + enllaç oficial |
 | **Residus** | Punts de reciclatge + recursos oficials | OSM + serveis oficials | ✅ en viu |
-| **Educació / empresa** | Sistemes escolars + crear SL/SA pas a pas en viu | enllaços oficials + e-tramits.ad | ✅ en viu |
+| **Educació / empresa** | Sistemes escolars + crear SL/SA pas a pas en viu | enllaços oficials + e-tramits.ad | empresa ✅ en viu · educació 🔗 enllaços |
 | **Telecom / TV** | Andorra Telecom + ràdios FM + **programació esportiva** | API pública `dxp-bff` + OSM | ✅ en viu |
 | **Viatjar / duana** | Sortir d'Andorra (busos/aeroports) + requisits + franquícies | operadors + Afers Exteriors + Duana | ✅ en viu / 📘 guia |
 | **BOPA** | Cerca + **TEXT COMPLET** + alertes | openbopa.org + PDF oficial | ✅ en viu |

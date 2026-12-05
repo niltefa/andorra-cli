@@ -195,9 +195,21 @@ def tramits(
     try:
         data = client.get(base + "TramitsTemes.aspx")
     except http.HttpError:
-        rows: list[dict] = []
-    else:
-        rows = parse_tramits(data, base)
+        # The live catalogue is unreachable: distinguish it from a genuine empty
+        # list by flagging it and sending the resident to the official seu.
+        return {
+            "parroquia": entry["parroquia"],
+            "tramits": [],
+            "total": 0,
+            "disponible": False,
+            "seu": public["seu"] or public["web"],
+            "nota": (
+                "No he pogut recuperar el catàleg de tràmits del comú en viu ara mateix; "
+                "vés a la seva seu electrònica."
+            ),
+            "font": f"Seu electrònica del Comú d'{entry['parroquia']} (ecityclic), en viu",
+        }
+    rows = parse_tramits(data, base)
     if query:
         needle = query.lower()
         rows = [t for t in rows if needle in t["titol"].lower()]
@@ -205,6 +217,7 @@ def tramits(
         "parroquia": entry["parroquia"],
         "tramits": rows,
         "total": len(rows),
+        "disponible": True,
         "seu": public["seu"] or public["web"],
         "font": f"Seu electrònica del Comú d'{entry['parroquia']} (ecityclic), en viu",
     }

@@ -143,9 +143,9 @@ Chaque outil déclare sa **source réelle** et son **état**.
 | **Démarches** | Catalogue + **fiche de démarche** (exigences, prix, délai) en direct | Seu Electrònica `e-tramits.ad` | ✅ en direct |
 | **Comuns** | Contact des 7 comuns + catalogue de démarches en direct | sites officiels + ecityclic | ✅ en direct |
 | **Rendez-vous** | Disponibilité du Govern en direct (lecture seule) | `cita.govern.ad` (Qmatic) | ✅ en direct |
-| **Fiscal** | Calendrier (IRPF, IGI, sociétés) + échéances à venir | calendrier légal + impostos.ad | ✅ en direct |
+| **Fiscal** | Calendrier (IRPF, IGI, sociétés) + échéances à venir | calendrier légal + impostos.ad | 🔗 calculé + lien officiel |
 | **Déchets** | Points de recyclage + ressources officielles | OSM + services officiels | ✅ en direct |
-| **Éducation / entreprise** | Systèmes scolaires + créer une SL/SA étape par étape, en direct | liens officiels + e-tramits.ad | ✅ en direct |
+| **Éducation / entreprise** | Systèmes scolaires + créer une SL/SA étape par étape, en direct | liens officiels + e-tramits.ad | entreprise ✅ en direct · éducation 🔗 liens |
 | **Télécom / TV** | Andorra Telecom + radios FM + **programme sportif** | API publique `dxp-bff` + OSM | ✅ en direct |
 | **Voyage / douane** | Sortir d'Andorre (bus/aéroports) + exigences + franchises | opérateurs + Affaires étrangères + Douane | ✅ en direct / 📘 guide |
 | **BOPA** | Recherche + **TEXTE INTÉGRAL** + alertes | openbopa.org + PDF officiel | ✅ en direct |

@@ -29,6 +29,7 @@ def test_centres_live_merges_dedupes_and_skips():
 def test_centres_all_unreachable_is_empty():
     out = salut.centres(client=FakeClient())  # no stub -> every Overpass query fails
     assert out["centres"] == [] and out["total"] == 0
+    assert out["disponible"] is False  # all Overpass kinds down, not "no health centres"
 
 
 def test_info_has_urgencies_hospital_and_official_links():

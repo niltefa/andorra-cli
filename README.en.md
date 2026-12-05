@@ -140,9 +140,9 @@ Each tool declares its **real source** and its **status**.
 | **Procedures** | Catalogue + **procedure sheet** (requirements, price, deadline) live | Seu Electrònica `e-tramits.ad` | ✅ live |
 | **Comuns** | Contact for the 7 comuns + live procedures catalogue | official sites + ecityclic | ✅ live |
 | **Appointments** | Government availability live (read-only) | `cita.govern.ad` (Qmatic) | ✅ live |
-| **Tax** | Calendar (IRPF, IGI, corporate) + upcoming deadlines | legal calendar + impostos.ad | ✅ live |
+| **Tax** | Calendar (IRPF, IGI, corporate) + upcoming deadlines | legal calendar + impostos.ad | 🔗 computed + official link |
 | **Waste** | Recycling points + official resources | OSM + official services | ✅ live |
-| **Education / business** | School systems + create an SL/SA step by step, live | official links + e-tramits.ad | ✅ live |
+| **Education / business** | School systems + create an SL/SA step by step, live | official links + e-tramits.ad | business ✅ live · education 🔗 links |
 | **Telecom / TV** | Andorra Telecom + FM radios + **sports TV schedule** | public `dxp-bff` API + OSM | ✅ live |
 | **Travel / customs** | Leaving Andorra (buses/airports) + requirements + allowances | operators + Foreign Affairs + Customs | ✅ live / 📘 guide |
 | **BOPA** | Search + **FULL TEXT** + alerts | openbopa.org + official PDF | ✅ live |

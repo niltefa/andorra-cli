@@ -27,6 +27,7 @@ def test_info_survives_catalogue_down():
     info = empresa.info(client=FakeClient())  # no stub -> every lookup raises, is caught
     comerc = next(p for p in info["passos"] if "comerç" in p["titol"].lower())
     assert comerc["tramits_oficials"] == []
+    assert comerc["tramits_oficials_disponible"] is False  # Seu down, not "no procedures"
 
 
 def test_no_invented_amounts():

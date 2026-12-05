@@ -122,10 +122,13 @@ def latest(
     limit: int = 10,
     query: str | None = None,
     client: http.HttpClient | None = None,
+    errors: list[str] | None = None,
 ) -> list[Article]:
     """Return the most recent articles across *sources*, newest first.
 
-    A source that fails to fetch or parse is skipped, never fatal.
+    A source that fails to fetch or parse is skipped, never fatal. If *errors*
+    is given, the keys of the sources that were UNREACHABLE are appended to it,
+    so a caller can tell "every feed is down" apart from "no recent news".
     """
     client = client or http.default_client
     collected: list[Article] = []
@@ -134,6 +137,8 @@ def latest(
         try:
             data = client.get(source.url)
         except http.HttpError:
+            if errors is not None:
+                errors.append(key)
             continue
         try:
             collected.extend(parse_feed(data, source))

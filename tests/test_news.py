@@ -105,3 +105,12 @@ def test_new_sources_are_allowlisted():
 
     for key in ("periodic", "veulliure"):
         assert config.host_allowed(urlparse(news.SOURCES[key].url).hostname)
+
+
+def test_latest_collects_unreachable_source_keys():
+    # When `errors` is given, the keys of UNREACHABLE feeds are recorded so a
+    # caller can tell "every feed is down" apart from "no recent news".
+    client = FakeClient(bodies={DIARI: load("diari_sample.xml")}, raise_for={BONDIA})
+    errors: list[str] = []
+    news.latest(sources=["bondia", "diari"], client=client, errors=errors)
+    assert errors == ["bondia"]

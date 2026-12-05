@@ -195,20 +195,26 @@ def on_veure_el_partit(query: str | None = None, *, client: http.HttpClient | No
     air on a bar channel) with the bars and pubs (OSM) and the operator's official
     "partits als bars" page. *query* narrows to a team/competition (e.g. FC Andorra).
     """
+    _FAIL = object()
+
     def _safe(fn, default):
         try:
             return fn()
         except Exception:
             return default
 
-    partits = _safe(
+    partits_raw = _safe(
         lambda: telecom.programacio_esportiva(query=query, nomes_bar=True, limit=15, client=client),
-        [],
+        _FAIL,
     )
+    # Distinguish "the schedule source was unreachable" from "no matches on bar TV".
+    horari_disponible = partits_raw is not _FAIL
+    partits = partits_raw if horari_disponible else []
     bars = _safe(lambda: [p.to_dict() for p in places.search(kind="bar", limit=15, client=client)], [])
     pubs = _safe(lambda: [p.to_dict() for p in places.search(kind="pub", limit=15, client=client)], [])
     return {
         "propers_partits": partits,
+        "horari_disponible": horari_disponible,
         "bars": bars + pubs,
         "pagina_oficial_bars": telecom.PARTITS_BARS_URL,
         "nota": (
@@ -1077,18 +1083,43 @@ def poblacio_ranking(creix: bool = True, limit: int = 10, *, client: http.HttpCl
 
 def cerca_global(query: str, *, client: http.HttpClient | None = None) -> dict:  # pragma: no cover - multi-source network
     """Unified search across Andorran news, the BOPA and the events agenda for a term."""
-    def _safe(fn, default):
+    no_disponibles: list[str] = []
+
+    def _safe(name, fn, default):
         try:
             return fn()
         except Exception:
+            no_disponibles.append(name)
             return default
+
+    news_errors: list[str] = []
+    noticies = _safe(
+        "noticies",
+        lambda: [a.to_dict() for a in
+                 news.latest(query=query, limit=6, client=client, errors=news_errors)],
+        [],
+    )
+    if news_errors and not noticies:
+        no_disponibles.append("noticies")
+    rtva_items = _safe("rtva", lambda: rtva_noticies(query=query, limit=6, client=client), [])
+    bopa_res = _safe(
+        "bopa", lambda: bopa.search(query, size=6, client=client),
+        {"documents": [], "disponible": True},
+    )
+    if not bopa_res.get("disponible", True):
+        no_disponibles.append("bopa")
+    agenda = _safe("agenda", lambda: events_upcoming(query=query, limit=6, client=client), [])
 
     return {
         "query": query,
-        "noticies": _safe(lambda: news_latest(query=query, limit=6, client=client), []),
-        "rtva": _safe(lambda: rtva_noticies(query=query, limit=6, client=client), []),
-        "bopa": _safe(lambda: bopa.search(query, size=6, client=client).get("documents", []), []),
-        "agenda": _safe(lambda: events_upcoming(query=query, limit=6, client=client), []),
+        "noticies": noticies,
+        "rtva": rtva_items,
+        "bopa": bopa_res.get("documents", []),
+        # When the BOPA full-text index is down, hand the agent the official search link.
+        "bopa_cerca_oficial": bopa_res.get("cerca_oficial"),
+        "agenda": agenda,
+        # Sources that were unreachable this call (so "down" isn't read as "no hits").
+        "fonts_no_disponibles": sorted(set(no_disponibles)),
     }
 
 

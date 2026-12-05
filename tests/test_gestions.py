@@ -191,6 +191,7 @@ def test_gestio_assistida_survives_seu_down():
     # a Seu outage never breaks the guide; the tràmit list is just empty
     out = gestions.gestio_assistida("x", client=FakeClient())
     assert out["tramits_oficials"] == [] and out["fitxa"] is None and out["com_signar"]["passos"]
+    assert out["resultats_disponible"] is False  # Seu down, not "no matching procedures"
 
 
 def test_gestio_assistida_tool():

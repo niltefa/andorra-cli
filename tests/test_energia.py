@@ -25,7 +25,9 @@ def test_talls_with_warnings():
 
 def test_talls_fetch_failure_is_not_fatal():
     out = energia.talls(client=FakeClient(raise_for={energia.API_AVISOS}))
+    # FEDA unreachable must read as "could not check", NOT as a reassuring all-clear.
     assert out["actius"] == 0 and out["avisos"] == []
+    assert out["disponible"] is False and "no he pogut" in out["nota"].lower()
 
 
 def test_feda_talls_tool():

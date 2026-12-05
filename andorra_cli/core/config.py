@@ -47,7 +47,6 @@ ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "diariandorra.ad",
         "elperiodic.ad",
         "altaveu.com",
-        "ana.ad",
         "pobleandorra.ad",
         "laveulliure.ad",
         # RTVA / Andorra Difusió (public broadcaster). Section pages under /ca/ only,

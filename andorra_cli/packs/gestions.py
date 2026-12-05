@@ -195,10 +195,12 @@ def gestio_assistida(text: str, *, client: http.HttpClient | None = None) -> dic
     anything: authenticating and signing in the app is a mandatory human step (by
     design, that is what protects the resident) — this takes you right up to it.
     """
+    resultats_disponible = True
     try:
         resultats = cercar(text, limit=5, client=client)["resultats"]
     except http.HttpError:
         resultats = []
+        resultats_disponible = False
     # Public detail of the best match: what to prepare before signing (who can
     # request it, requirements, documents needed, price, deadlines).
     fitxa: dict | None = None
@@ -210,6 +212,7 @@ def gestio_assistida(text: str, *, client: http.HttpClient | None = None) -> dic
     return {
         "tramit": text,
         "tramits_oficials": resultats,
+        "resultats_disponible": resultats_disponible,
         "fitxa": fitxa,
         "preparacio": (
             "Abans de signar, recull les dades i documents que demana la 'fitxa' "

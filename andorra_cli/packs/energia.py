@@ -37,10 +37,23 @@ def talls(*, client: http.HttpClient | None = None) -> dict:
     try:
         avisos = parse_avisos(client.get_json(API_AVISOS))
     except http.HttpError:
-        avisos = []
+        # FEDA unreachable: NOT the same as "no power cut". Flag it honestly so the
+        # caller doesn't read an empty list as a reassuring "tot va bé".
+        return {
+            "avisos": [],
+            "actius": 0,
+            "disponible": False,
+            "pagina": TALLS_PAGE,
+            "nota": (
+                "No he pogut comprovar els avisos de FEDA ara mateix; "
+                "consulta la pàgina oficial dels talls programats."
+            ),
+            "font": "FEDA · Forces Elèctriques d'Andorra (oficina virtual, en viu)",
+        }
     return {
         "avisos": avisos,
         "actius": len(avisos),
+        "disponible": True,
         "pagina": TALLS_PAGE,
         "nota": (
             "Avisos de tall/avaria elèctrica que FEDA publica ara mateix."

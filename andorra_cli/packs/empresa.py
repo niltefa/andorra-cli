@@ -81,11 +81,14 @@ def _resolve_step(step: dict, client: http.HttpClient | None) -> dict:
     term = step.get("cerca")
     if not term:
         return out
+    disponible = True
     try:
         rows = gestions.cercar(term, limit=3, client=client)["resultats"]
     except http.HttpError:
         rows = []
+        disponible = False
     out["tramits_oficials"] = rows  # live {titol, codi, url}, [] if unreachable
+    out["tramits_oficials_disponible"] = disponible  # False => source was down, not empty
     return out
 
 
